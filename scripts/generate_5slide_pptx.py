@@ -1,4 +1,4 @@
-"""Generate a professional 5-slide PowerPoint presentation covering the 5 key sections."""
+"""Generate professional PowerPoint presentation with Title/Team, Introduction, Methodology, Datasets, Results, GitHub Link, and Demonstration."""
 
 from pathlib import Path
 from pptx import Presentation
@@ -21,7 +21,7 @@ BORDER_CARD = RGBColor(226, 232, 240) # #E2E8F0 - Card borders
 
 
 def create_header(slide, title_text, category_text="PRACTICAL SEO ASSISTANT"):
-    """Create a unified top header bar on each slide."""
+    """Create a unified top header bar on content slides."""
     header_box = slide.shapes.add_textbox(Inches(0.8), Inches(0.4), Inches(11.7), Inches(1.1))
     tf = header_box.text_frame
     tf.word_wrap = True
@@ -70,10 +70,133 @@ def main():
     blank_layout = prs.slide_layouts[6]
 
     # =========================================================================
-    # SLIDE 1: METHODOLOGY
+    # SLIDE 1: TITLE & TEAM SLIDE
+    # =========================================================================
+    slide_title = prs.slides.add_slide(blank_layout)
+    
+    # Outer background card
+    add_card(slide_title, Inches(0.8), Inches(0.8), Inches(11.733), Inches(5.9), bg_color=RGBColor(245, 248, 255), border_color=PRIMARY_BLUE)
+
+    tbox = slide_title.shapes.add_textbox(Inches(1.2), Inches(1.2), Inches(10.9), Inches(2.2))
+    tf = tbox.text_frame
+    tf.word_wrap = True
+    tf.margin_left = tf.margin_top = tf.margin_right = tf.margin_bottom = 0
+
+    p_sub = tf.paragraphs[0]
+    p_sub.text = "ACADEMIC COURSEWORK PROJECT | AI AND MACHINE LEARNING"
+    p_sub.font.size = Pt(12)
+    p_sub.font.bold = True
+    p_sub.font.color.rgb = PRIMARY_BLUE
+
+    p_main = tf.add_paragraph()
+    p_main.text = "Practical SEO Assistant"
+    p_main.font.size = Pt(38)
+    p_main.font.bold = True
+    p_main.font.color.rgb = DARK_NAVY
+
+    p_tag = tf.add_paragraph()
+    p_tag.text = "An Autonomous Dual-Engine Architecture for Semantic Keyword Optimization\nand Google EEAT Content Quality Classification"
+    p_tag.font.size = Pt(16)
+    p_tag.font.color.rgb = TEXT_DARK
+
+    # Team Members Container
+    add_card(slide_title, Inches(1.2), Inches(3.6), Inches(10.9), Inches(2.7), "Project Created By:", border_color=BORDER_CARD, bg_color=RGBColor(255, 255, 255))
+    
+    # Member 1 Box
+    box_m1 = slide_title.shapes.add_textbox(Inches(1.6), Inches(4.3), Inches(4.8), Inches(1.6))
+    tf_m1 = box_m1.text_frame
+    tf_m1.word_wrap = True
+    tf_m1.margin_left = tf_m1.margin_top = tf_m1.margin_right = tf_m1.margin_bottom = 0
+    p1 = tf_m1.paragraphs[0]
+    p1.text = "Mahek Lad"
+    p1.font.size = Pt(18)
+    p1.font.bold = True
+    p1.font.color.rgb = DARK_NAVY
+    p1_sub = tf_m1.add_paragraph()
+    p1_sub.text = "Enrollment No: 012300300002004027"
+    p1_sub.font.size = Pt(13)
+    p1_sub.font.color.rgb = PRIMARY_BLUE
+    p1_role = tf_m1.add_paragraph()
+    p1_role.text = "Role: ML Engineering & EEAT Quality Engine Architecture"
+    p1_role.font.size = Pt(11)
+    p1_role.font.color.rgb = TEXT_MUTED
+
+    # Member 2 Box
+    box_m2 = slide_title.shapes.add_textbox(Inches(6.8), Inches(4.3), Inches(4.8), Inches(1.6))
+    tf_m2 = box_m2.text_frame
+    tf_m2.word_wrap = True
+    tf_m2.margin_left = tf_m2.margin_top = tf_m2.margin_right = tf_m2.margin_bottom = 0
+    p2 = tf_m2.paragraphs[0]
+    p2.text = "Shaunak Shukla"
+    p2.font.size = Pt(18)
+    p2.font.bold = True
+    p2.font.color.rgb = DARK_NAVY
+    p2_sub = tf_m2.add_paragraph()
+    p2_sub.text = "Enrollment No: 012300300002004041"
+    p2_sub.font.size = Pt(13)
+    p2_sub.font.color.rgb = PRIMARY_BLUE
+    p2_role = tf_m2.add_paragraph()
+    p2_role.text = "Role: Keyword Engine, Telemetry & Full-Stack Streamlit Dashboard"
+    p2_role.font.size = Pt(11)
+    p2_role.font.color.rgb = TEXT_MUTED
+
+    # =========================================================================
+    # SLIDE 2: INTRODUCTION
+    # =========================================================================
+    slide_intro = prs.slides.add_slide(blank_layout)
+    create_header(slide_intro, "Introduction & Problem Motivation")
+
+    # Card 1: Shift in Search Landscape
+    add_card(slide_intro, Inches(0.8), Inches(1.6), Inches(5.6), Inches(5.4), "A. Evolution of Search Algorithms")
+    box_i1 = slide_intro.shapes.add_textbox(Inches(1.0), Inches(2.1), Inches(5.2), Inches(4.7))
+    tfi1 = box_i1.text_frame
+    tfi1.word_wrap = True
+    tfi1.margin_left = tfi1.margin_top = tfi1.margin_right = tfi1.margin_bottom = 0
+
+    p = tfi1.paragraphs[0]
+    p.text = "From Syntactic Frequency to Semantic Knowledge & Trust:"
+    p.font.size = Pt(12); p.font.bold = True; p.font.color.rgb = DARK_NAVY
+
+    intro_bullets_1 = [
+        "• Historical Paradigm: Early search engines relied on TF-IDF, exact keyword matching, and backlink volume, incentivizing keyword stuffing and low-effort content farms.",
+        "• The Semantic Transition: Modern search engines (Google BERT, MUM) prioritize contextual search intent, semantic depth, and topical authority over raw repetition.",
+        "• Google's EEAT Quality Rubric: The Search Quality Evaluator Guidelines codify four foundational pillars of content credibility: Experience, Expertise, Authoritativeness, and Trustworthiness.",
+        "• High-Stakes Impact (YMYL): Topics affecting health, financial stability, or technical engineering ('Your Money or Your Life') face intense quality thresholds."
+    ]
+    for b in intro_bullets_1:
+        pb = tfi1.add_paragraph()
+        pb.text = b
+        pb.font.size = Pt(11); pb.font.color.rgb = TEXT_DARK
+
+    # Card 2: The Problem & Solution
+    add_card(slide_intro, Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.4), "B. Problem Statement & Proposed AI Solution")
+    box_i2 = slide_intro.shapes.add_textbox(Inches(7.0), Inches(2.1), Inches(5.3), Inches(4.7))
+    tfi2 = box_i2.text_frame
+    tfi2.word_wrap = True
+    tfi2.margin_left = tfi2.margin_top = tfi2.margin_right = tfi2.margin_bottom = 0
+
+    p = tfi2.paragraphs[0]
+    p.text = "Bridging the Optimization Gap with Transparent AI:"
+    p.font.size = Pt(12); p.font.bold = True; p.font.color.rgb = DARK_NAVY
+
+    intro_bullets_2 = [
+        "• The Core Problem: Search ranking algorithms operate as proprietary, opaque black boxes. Content creators, educators, and publishers have no open-source, explainable tool to audit content against quality signals prior to publication.",
+        "• Keyword Disconnect: Pure transformer models suggest abstract terms with zero search volume, while traditional SEO tools suggest high-traffic terms that ignore semantic document context.",
+        "• Proposed Solution (Practical SEO Assistant):",
+        "  1. A Dual-Engine Keyword Architecture merging dense embeddings (KeyBERT) with unsupervised graphs (YAKE) and real search demand (Google Trends).",
+        "  2. An EEAT Quality Engine mapping text into a 29-dimensional feature space with supervised classification and 4 pillar sub-scores.",
+        "  3. Transparent, prioritized, and actionable editorial recommendations."
+    ]
+    for b in intro_bullets_2:
+        pb = tfi2.add_paragraph()
+        pb.text = b
+        pb.font.size = Pt(11); pb.font.color.rgb = TEXT_DARK
+
+    # =========================================================================
+    # SLIDE 3: METHODOLOGY
     # =========================================================================
     slide1 = prs.slides.add_slide(blank_layout)
-    create_header(slide1, "1. System Methodology & Engineering Architecture")
+    create_header(slide1, "System Methodology & Engineering Architecture")
 
     # Card 1: Dual Keyword Engine
     add_card(slide1, Inches(0.8), Inches(1.6), Inches(5.6), Inches(2.6), "A. Dual-Model Keyword Fusion Engine")
@@ -140,10 +263,10 @@ def main():
     p3.font.size = Pt(11.5); p3.font.color.rgb = TEXT_DARK
 
     # =========================================================================
-    # SLIDE 2: DATASETS
+    # SLIDE 4: DATASETS
     # =========================================================================
     slide2 = prs.slides.add_slide(blank_layout)
-    create_header(slide2, "2. Datasets & Ecological Noise Modeling")
+    create_header(slide2, "Datasets & Ecological Noise Modeling")
 
     # Card 1: Primary Training Dataset
     add_card(slide2, Inches(0.8), Inches(1.6), Inches(5.6), Inches(5.4), "A. EEAT Quality Dataset (700 Samples)")
@@ -203,10 +326,10 @@ def main():
     p3.font.size = Pt(11.5); p3.font.color.rgb = TEXT_DARK
 
     # =========================================================================
-    # SLIDE 3: RESULTS
+    # SLIDE 5: RESULTS
     # =========================================================================
     slide3 = prs.slides.add_slide(blank_layout)
-    create_header(slide3, "3. Empirical Results & Validation")
+    create_header(slide3, "Empirical Results & Classifier Validation")
 
     # Table of Model Comparison
     table_shape = slide3.shapes.add_table(5, 7, Inches(0.8), Inches(1.6), Inches(11.7), Inches(2.2))
@@ -282,161 +405,93 @@ def main():
     p5.font.size = Pt(11); p5.font.color.rgb = TEXT_DARK
 
     # =========================================================================
-    # SLIDE 4: GITHUB LINK
+    # SLIDE 6: GITHUB LINK & DEMONSTRATION
     # =========================================================================
-    slide4 = prs.slides.add_slide(blank_layout)
-    create_header(slide4, "4. Open-Source GitHub Repository & Reproduction")
+    slide6 = prs.slides.add_slide(blank_layout)
+    create_header(slide6, "GitHub Repository & Interactive Demonstration")
 
-    # Big Link Banner Card
-    add_card(slide4, Inches(0.8), Inches(1.6), Inches(11.7), Inches(1.5), "Official Project Repository", bg_color=RGBColor(240, 247, 255), border_color=PRIMARY_BLUE)
-    box_git = slide4.shapes.add_textbox(Inches(1.0), Inches(2.1), Inches(11.3), Inches(0.8))
-    tf_git = box_git.text_frame
-    tf_git.word_wrap = True
-    tf_git.margin_left = tf_git.margin_top = tf_git.margin_right = tf_git.margin_bottom = 0
-    p = tf_git.paragraphs[0]
-    p.text = "https://github.com/Mahekl01/practical-seo-assistant"
-    p.font.size = Pt(20); p.font.bold = True; p.font.color.rgb = PRIMARY_BLUE
-    p2 = tf_git.add_paragraph()
-    p2.text = "Public GitHub Repository | User Profile: Mahekl01 | Initial Commit: a2fa7d9 (38 files, 10,660+ lines)"
-    p2.font.size = Pt(11); p2.font.color.rgb = TEXT_MUTED
-
-    # Card 1: Repository Structure
-    add_card(slide4, Inches(0.8), Inches(3.3), Inches(5.6), Inches(3.7), "A. Repository Structure")
-    box_g1 = slide4.shapes.add_textbox(Inches(1.0), Inches(3.8), Inches(5.2), Inches(3.0))
+    # Card 1: GitHub Repository
+    add_card(slide6, Inches(0.8), Inches(1.6), Inches(5.6), Inches(5.4), "A. GitHub Repository & Reproduction")
+    box_g1 = slide6.shapes.add_textbox(Inches(1.0), Inches(2.1), Inches(5.2), Inches(4.7))
     tfg1 = box_g1.text_frame
     tfg1.word_wrap = True
     tfg1.margin_left = tfg1.margin_top = tfg1.margin_right = tfg1.margin_bottom = 0
-    struct_lines = [
-        "seo_assistant/",
-        "  ├── app.py                      (Streamlit Interactive GUI)",
-        "  ├── src/                        (Core Modules)",
-        "  │   ├── preprocess.py, fetcher.py, keywords.py",
-        "  │   ├── trends.py, eeat_features.py, eeat_model.py",
-        "  │   ├── suggestions.py, pipeline.py",
-        "  ├── scripts/                    (Pipelines & Benchmarks)",
-        "  │   ├── build_dataset.py, generate_synthetic_data.py",
-        "  │   ├── train_model.py, evaluate_keywords.py",
-        "  ├── models/                     (eeat_model.joblib)",
-        "  ├── results/                    (Plots, Confusion Matrix, CSVs)",
-        "  ├── report/                     (PROJECT_REPORT.md, PPT)",
-        "  └── tests/                      (test_pipeline.py)"
-    ]
-    for idx, l in enumerate(struct_lines):
-        p = tfg1.paragraphs[0] if idx == 0 else tfg1.add_paragraph()
-        p.text = l
-        p.font.size = Pt(9.5)
-        p.font.name = "Consolas"
-        p.font.color.rgb = TEXT_DARK
 
-    # Card 2: Reproduction Commands
-    add_card(slide4, Inches(6.8), Inches(3.3), Inches(5.7), Inches(3.7), "B. Quickstart & Examiner Execution")
-    box_g2 = slide4.shapes.add_textbox(Inches(7.0), Inches(3.8), Inches(5.3), Inches(3.0))
-    tfg2 = box_g2.text_frame
-    tfg2.word_wrap = True
-    tfg2.margin_left = tfg2.margin_top = tfg2.margin_right = tfg2.margin_bottom = 0
-    
-    commands = [
-        "# 1. Clone repository from GitHub",
+    p = tfg1.paragraphs[0]
+    p.text = "Public GitHub Repository:"
+    p.font.size = Pt(12); p.font.bold = True; p.font.color.rgb = DARK_NAVY
+
+    p_url = tfg1.add_paragraph()
+    p_url.text = "https://github.com/Mahekl01/practical-seo-assistant"
+    p_url.font.size = Pt(12); p_url.font.bold = True; p_url.font.color.rgb = PRIMARY_BLUE
+
+    git_lines = [
+        "",
+        "• Project Authors: Mahek Lad & Shaunak Shukla",
+        "• Initial Commit: a2fa7d9 (38 files, 10,660+ lines)",
+        "• Complete Pipeline: Preprocessing, KeyBERT+YAKE fusion, Trends telemetry, 29 EEAT features, ML training, Streamlit GUI.",
+        "",
+        "Examiner Quickstart Commands:",
         "git clone https://github.com/Mahekl01/practical-seo-assistant.git",
         "cd practical-seo-assistant",
-        "",
-        "# 2. Install dependencies & spaCy language model",
         "pip install -r requirements.txt",
         "python -m spacy download en_core_web_sm",
-        "",
-        "# 3. Run automated test suite (all 9 pass in ~12s)",
         "python -m pytest tests/test_pipeline.py -v",
-        "",
-        "# 4. Launch interactive Streamlit GUI",
         "streamlit run app.py"
     ]
-    for idx, c in enumerate(commands):
-        p = tfg2.paragraphs[0] if idx == 0 else tfg2.add_paragraph()
-        p.text = c
-        p.font.size = Pt(10)
-        p.font.name = "Consolas"
-        p.font.color.rgb = PRIMARY_BLUE if c.startswith("#") else TEXT_DARK
-        p.font.bold = c.startswith("#")
+    for idx, l in enumerate(git_lines):
+        p_l = tfg1.add_paragraph()
+        p_l.text = l
+        if "git clone" in l or "cd" in l or "pip" in l or "python" in l or "streamlit" in l:
+            p_l.font.size = Pt(9.5)
+            p_l.font.name = "Consolas"
+            p_l.font.color.rgb = TEXT_DARK
+        elif l.startswith("Examiner"):
+            p_l.font.size = Pt(11); p_l.font.bold = True; p_l.font.color.rgb = DARK_NAVY
+        else:
+            p_l.font.size = Pt(10.5); p_l.font.color.rgb = TEXT_DARK
 
-    # =========================================================================
-    # SLIDE 5: DEMONSTRATION
-    # =========================================================================
-    slide5 = prs.slides.add_slide(blank_layout)
-    create_header(slide5, "5. Live System Demonstration & Examiner Walkthrough")
+    # Card 2: Demonstration Walkthrough
+    add_card(slide6, Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.4), "B. Live Demonstration Walkthrough")
+    box_demo = slide6.shapes.add_textbox(Inches(7.0), Inches(2.1), Inches(5.3), Inches(4.7))
+    tfd = box_demo.text_frame
+    tfd.word_wrap = True
+    tfd.margin_left = tfd.margin_top = tfd.margin_right = tfd.margin_bottom = 0
 
-    # Card 1: Demo Scenarios
-    add_card(slide5, Inches(0.8), Inches(1.6), Inches(5.6), Inches(5.4), "A. 1-Click Comparative Live Scenarios")
-    box_demo1 = slide5.shapes.add_textbox(Inches(1.0), Inches(2.1), Inches(5.2), Inches(4.7))
-    tfd1 = box_demo1.text_frame
-    tfd1.word_wrap = True
-    tfd1.margin_left = tfd1.margin_top = tfd1.margin_right = tfd1.margin_bottom = 0
-
-    p = tfd1.paragraphs[0]
-    p.text = "Built-in 1-Click Instant Evaluator Test Cases:"
+    p = tfd.paragraphs[0]
+    p.text = "Comparative 1-Click Evaluation Scenarios:"
     p.font.size = Pt(12); p.font.bold = True; p.font.color.rgb = DARK_NAVY
 
     demo_bullets = [
         "• Scenario A: High-Quality Academic Article",
-        "  - Click 'High Quality' button in sidebar.",
-        "  - Loads oncology research with verified author byline, NEJM citations, RECIST clinical stats.",
+        "  - Click 'High Quality' demo button (Oncology study with Dr. Vance byline, NEJM citations, RECIST clinical trials).",
         "  - Verdict: High Quality (94%+ ML confidence).",
-        "  - Overall Score: 80-85/100 in green zone.",
-        "  - Balanced 4-pillar diamond radar chart.",
+        "  - Overall Score: 80-85/100; balanced 4-pillar radar chart.",
         "",
         "• Scenario B: Low-Quality Clickbait Spam",
-        "  - Click 'Clickbait' button in sidebar.",
-        "  - Loads sensationalist miracle diet cure with repeated keto spam words & zero author/citations.",
+        "  - Click 'Clickbait' demo button (Sensationalist miracle diet cure with keto keyword repetition, zero citations/author).",
         "  - Verdict: Low Quality (98%+ ML confidence).",
-        "  - Overall Score: <35/100 in red zone.",
-        "  - Suggestions: Flags keyword stuffing (6.2%) & clickbait phrases as High Priority issues.",
+        "  - Overall Score: <35/100; severe Trust & Authority penalty.",
+        "  - Actionable Checklist: Flags keyword stuffing & clickbait.",
         "",
-        "• Scenario C: Live URL Ingestion",
-        "  - Input live URL (e.g. Wikipedia AI page).",
-        "  - Executes Trafilatura body fetch & full audit in ~3s."
+        "• 6-Tab Interactive Decision-Support Dashboard:",
+        "  - Overview (Plotly gauge & radar), Keywords (Strategic Matrix), EEAT Matrix (29 benchmarks), Suggestions, Model Diagnostics, and JSON/CSV Exports."
     ]
     for it in demo_bullets:
-        p_it = tfd1.add_paragraph()
+        p_it = tfd.add_paragraph()
         p_it.text = it
-        p_it.font.size = Pt(10.5)
+        p_it.font.size = Pt(10)
         p_it.font.bold = it.startswith("•")
         p_it.font.color.rgb = DARK_NAVY if it.startswith("•") else TEXT_DARK
 
-    # Card 2: Interactive Tabs Breakdown
-    add_card(slide5, Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.4), "B. Interactive Streamlit Dashboard Tabs")
-    box_demo2 = slide5.shapes.add_textbox(Inches(7.0), Inches(2.1), Inches(5.3), Inches(4.7))
-    tfd2 = box_demo2.text_frame
-    tfd2.word_wrap = True
-    tfd2.margin_left = tfd2.margin_top = tfd2.margin_right = tfd2.margin_bottom = 0
-
-    p = tfd2.paragraphs[0]
-    p.text = "Comprehensive 6-Tab Decision-Support GUI:"
-    p.font.size = Pt(12); p.font.bold = True; p.font.color.rgb = DARK_NAVY
-
-    tabs_bullets = [
-        "1. Overview Tab:",
-        "   - Plotly gauge (0-100), ML verdict banner, and 4-pillar radar chart (Experience, Expertise, Authority, Trust).",
-        "2. Keywords & Trends Tab:",
-        "   - Top recommended keywords table, horizontal score bar chart, and Strategic Matrix (Relevance vs Trend Demand).",
-        "   - AI-Generated SEO Title Tag & Meta Description.",
-        "3. EEAT Details Tab:",
-        "   - Tabular audit matrix of all 29 features with Pass/Attention/Fail icons against editorial benchmarks.",
-        "4. Actionable Suggestions Tab:",
-        "   - Prioritized checklist (High/Medium/Low) with concrete editorial remediation guidance.",
-        "5. Model Performance Tab:",
-        "   - Live model comparison table, confusion matrix, ROC curves, and top 15 Gini feature importances.",
-        "6. Export & About Tab:",
-        "   - 1-click Download Full Analysis (JSON) & Download Keywords (CSV) for professional SEO audits."
-    ]
-    for it in tabs_bullets:
-        p_it = tfd2.add_paragraph()
-        p_it.text = it
-        p_it.font.size = Pt(10)
-        p_it.font.bold = it.endswith(":")
-        p_it.font.color.rgb = PRIMARY_BLUE if it.endswith(":") else TEXT_DARK
-
-    # Save presentation
-    prs.save(str(OUTPUT_PPTX))
-    print(f"Successfully generated 5-slide presentation: {OUTPUT_PPTX}")
+    # Save presentation with graceful fallback if file is currently open in PowerPoint
+    saved_path = OUTPUT_PPTX
+    try:
+        prs.save(str(OUTPUT_PPTX))
+    except PermissionError:
+        saved_path = BASE_DIR / "report" / "Practical_SEO_Assistant_Presentation_Updated.pptx"
+        prs.save(str(saved_path))
+    print(f"Successfully generated presentation with Title/Team & Introduction: {saved_path}")
 
 
 if __name__ == "__main__":

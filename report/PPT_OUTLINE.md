@@ -6,13 +6,15 @@
 
 ---
 
-## Slide 1: Title Slide
+## Slide 1: Title & Project Team Slide
 - **Title**: Practical SEO Assistant: AI-Powered Search Optimization & EEAT Content Quality Engine
 - **Subtitle**: Fusing Contextual Transformer Embeddings, Lexical Graphs, Search Demand Telemetry, and Supervised Machine Learning
 - **Course**: AI & Machine Learning
-- **Presenters**: ML Engineering Student Project Team
+- **Project Team Members**:
+  - **Mahek Lad** (Enrollment No: 012300300002004027)
+  - **Shaunak Shukla** (Enrollment No: 012300300002004041)
 - **Speaker Notes**:
-  > "Good morning, respected professors and external examiners. Today, we present our project: Practical SEO Assistant. This is an end-to-end artificial intelligence application designed to solve one of modern digital communications' most critical challenges: evaluating and optimizing web content for both semantic search visibility and editorial credibility under Google's EEAT standards."
+  > "Good morning, respected professors and external examiners. We are Mahek Lad and Shaunak Shukla, and today we present our project: Practical SEO Assistant. This is an end-to-end artificial intelligence application designed to evaluate and optimize digital content for both search engine visibility and editorial credibility under Google's EEAT standards."
 
 ---
 
