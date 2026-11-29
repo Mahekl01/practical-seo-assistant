@@ -1,0 +1,5 @@
+Model,CV_Accuracy_Mean,CV_Accuracy_Std,CV_F1_Mean,Test_Accuracy,Test_Precision,Test_Recall,Test_F1,Test_ROC_AUC
+Logistic Regression,0.9214,0.0285,0.923,0.9429,0.9333,0.9589,0.9459,0.9458
+Random Forest,0.9214,0.0285,0.923,0.9429,0.9333,0.9589,0.9459,0.9298
+Support Vector Machine,0.9214,0.0285,0.923,0.9429,0.9333,0.9589,0.9459,0.9374
+Gradient Boosting,0.9054,0.0274,0.9082,0.9357,0.9324,0.9452,0.9388,0.9251
