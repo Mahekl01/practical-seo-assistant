@@ -19,3 +19,8 @@ data/cache/*.json
 # IDE
 .vscode/
 .idea/
+
+# Presentations
+*.pptx
+*.ppt
+
